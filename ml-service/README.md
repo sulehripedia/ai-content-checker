@@ -2,7 +2,7 @@
 
 FastAPI service that scores text as AI-generated or human-written.
 
-The main signal is our own DistilBERT classifier (`models/proof-detector`,
+The main signal is my own DistilBERT classifier (`models/proof-detector`,
 trained in `training/`). GPT-2 perplexity and sentence-length burstiness are
 computed as extra metrics and shown in the report. The final score is
 `0.8 * classifier + 0.2 * perplexity`. If the trained model is missing, it

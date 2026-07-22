@@ -1,6 +1,6 @@
 # AI Content Checker
 
-Final-year project: a web app where users sign up, paste text or upload a
+A full-stack web app I built where users sign up, paste text or upload a
 document, and get an estimate of how much of it is **AI-generated vs
 human-written** — plus a **sentence-by-sentence report** that highlights the
 AI-looking parts (the same idea as ZeroGPT / GPTZero).
@@ -12,7 +12,7 @@ frontend/     Next.js (App Router) — UI, email/password auth (bcrypt + JWT
               cookie), MongoDB storage, file upload, results + history.
                  │  HTTP POST /detect
                  ▼
-ml-service/   FastAPI detection engine. Primary signal is our own DistilBERT
+ml-service/   FastAPI detection engine. Primary signal is my own DistilBERT
               classifier (ml-service/training/, fine-tuned on modern GPT-4o-era
               text); GPT-2 perplexity + burstiness are interpretable secondary
               metrics. Returns a blended AI score + per-sentence breakdown.
@@ -23,11 +23,11 @@ MongoDB       Users + scan history. Use MongoDB Atlas (free) for the real
 
 ## How the detection works
 
-- **Our trained classifier (primary)** — a DistilBERT model **we fine-tuned
-  ourselves** on general text from six modern models incl. GPT-4o (see
+- **My trained classifier (primary)** — a DistilBERT model **I fine-tuned
+  myself** on general text from six modern models incl. GPT-4o (see
   `ml-service/training/`). Reads the whole document and each sentence. 99.4%
   accuracy on held-out test, 99.6% on a GPT-4o-only slice. Falls back to the
-  public HC3 model if our model isn't present.
+  public HC3 model if my model isn't present.
 - **Perplexity (supporting)** — GPT-2 scores how predictable the text is. AI is
   smooth/predictable (low perplexity); humans are quirkier (high).
 - **Burstiness (supporting)** — variation in sentence length. AI is uniform
@@ -35,7 +35,7 @@ MongoDB       Users + scan history. Use MongoDB Atlas (free) for the real
 - Final score = 0.8 × classifier + 0.2 × perplexity, with every sentence marked
   so the report can highlight the AI-looking parts.
 
-### Why we trained our own model
+### Why I trained my own model
 GPT-2 perplexity and the public HC3 classifier both **miss modern AI**
 (GPT-4-era models): real GPT-4 essays read as "human" (0–27% AI). Training a
 DistilBERT on current-model data fixed this — the same essays now score

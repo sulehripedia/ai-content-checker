@@ -1,7 +1,7 @@
-# Training our own AI-text detector
+# Training my own AI-text detector
 
 The public HC3 classifier (and GPT-2 perplexity) both miss modern AI
-(GPT-4-era) text. So we fine-tuned our own DistilBERT on recent-model
+(GPT-4-era) text. So I fine-tuned my own DistilBERT on recent-model
 data. This is the core ML contribution of the project.
 
 ## Data
