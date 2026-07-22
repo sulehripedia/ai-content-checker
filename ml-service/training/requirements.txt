@@ -1,0 +1,8 @@
+# Extra deps for TRAINING only (not needed to serve the app).
+# Pin numpy<2 and a matching scipy, or torch 2.2.2's numpy bridge breaks on
+# Intel macOS (tensor.numpy() -> "Numpy is not available").
+numpy==1.26.4
+scipy==1.11.4
+datasets==5.0.0
+scikit-learn==1.9.0
+accelerate==1.14.0

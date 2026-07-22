@@ -1,0 +1,15 @@
+.DS_Store
+.claude/
+
+node_modules/
+.next/
+frontend/.env.local
+frontend/.mongo-data/
+
+.venv/
+__pycache__/
+*.pyc
+ml-service/models/
+ml-service/training/checkpoints/
+ml-service/training/*.csv
+ml-service/training/*.log

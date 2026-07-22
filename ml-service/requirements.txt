@@ -1,0 +1,7 @@
+# torch caps at 2.2.2 on Intel macOS (x86_64) - PyTorch dropped newer x86 mac builds.
+numpy==1.26.4          # <2.0 required for torch 2.2.2 on Intel macOS
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+transformers==4.44.2
+torch==2.2.2
+pydantic==2.10.4
